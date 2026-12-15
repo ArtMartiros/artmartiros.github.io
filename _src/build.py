@@ -93,6 +93,16 @@ def build():
         email=html.escape(studio["email"]),
         games="\n".join(template("home_game.html").substitute(game) for game in games),
     )
+    # This publishing tool has its own OAuth pages, separate from the game catalog.
+    contact = dict(publisher=html.escape(studio["publisher"]), email=html.escape(studio["email"]))
+    for slug, title, description in [
+        ("index", "Snakeyard Studio", "A private tool for uploading game videos to the studio’s YouTube channel."),
+        ("privacy", "Snakeyard Studio Privacy Policy", "How the studio handles channel access and video upload records."),
+        ("terms", "Snakeyard Studio Terms of Service", "Terms for authorized users of the studio’s video publishing tool."),
+    ]:
+        body = Template((SRC / "studio" / f"{slug}.html").read_text(encoding="utf-8")).substitute(contact)
+        pages[f"studio/{slug}.html"] = template("studio.html").substitute(
+            contact, title=title, description=description, body=body.rstrip())
     return pages
 
 
