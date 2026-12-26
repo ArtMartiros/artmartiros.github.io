@@ -3,15 +3,22 @@
   "store_name": "Hunger Race",
   "kind": "an animal racing game",
   "platforms": "Android",
-  "description": "Train a young animal and race it against rivals. An animal racing game for Android.",
-  "about": "Hunger Race is a racing game about animals. Train your junior's speed, stamina and power, enter races against other animals and win your way through a career and up a ladder of rivals. Win a career and you may find an egg: come back the next day to hatch it.",
-  "policy_date": "2026-10-08",
-  "play_data": "The races you start and finish, your training, your career and ladder progress, the eggs you find and hatch, the races you retry, time spent and how much memory the game uses",
-  "settings_example": "",
-  "remote_config": false,
-  "consent_first": true,
-  "attribution": ["Tenjin"],
-  "ad_formats": "",
-  "ad_networks": [],
-  "audience": "teenagers and adults"
+  "description": "Race your animal against rivals with wolves and a hungry snake right behind. An animal racing game for Android.",
+  "about": "Hunger Race is an animal racing game. Wolves and a hungry snake chase the runners, and only the first one is safe. Open drops during the race, pick bonuses and gear, train your animal between races and unlock new ones.",
+  "policy_date": "2026-12-26",
+  "play_data": "The races you start and finish, your training, the gear and animals you collect, the bonuses you pick, the videos you watch, the in-app purchases you make, time spent, how smoothly the game runs and how much memory it uses",
+  "settings_example": "whether ads may be shown",
+  "attribution": [
+    "Tenjin"
+  ],
+  "ad_formats": "a full-screen ad after some races and, if you choose to watch it, a video that gives you a reward, such as another chance in a race, double rewards or a free chest",
+  "ad_networks": [
+    "AppLovin",
+    "Google AdMob",
+    "Unity Ads"
+  ],
+  "audience": "teenagers and adults",
+  "own_consent": true,
+  "privacy_settings": false,
+  "age_signals": true
 }
