@@ -59,6 +59,7 @@ def game_values(slug, card, studio, networks, trackers):
     used = card["attribution"]
     values.update(
         slug=slug,
+        europe_no_ads_from=html.escape(card.get("europe_no_ads_from", "")),
         tagline=values["kind"][0].upper() + values["kind"][1:] + " for " + values["platforms"],
         policy_date=f"{MONTHS[day.month - 1]} {day.day}, {day.year}",
         publisher=html.escape(studio["publisher"]),
@@ -111,7 +112,7 @@ def build():
 # the game sends nothing before the player agrees on its first screen (Hunger Race); "own_consent": true — ads with the
 # game's own consent window in Europe instead of Google's form, and «Do not sell or share» in its settings (Snakes at the
 # Gate, until it has AdMob); "privacy_settings": false — such a game has no Privacy in its settings yet (Hunger Race,
-# 26.12.2026); "age_signals": true — in the US the game asks Google Play for the player's age range before ads.
+# 26.12.2026); "europe_no_ads_from": "2.0.11" — from this version no ads in Europe and no consent window; "age_signals": true — in the US the game asks Google Play for the player's age range before ads.
 SECTION = re.compile(r"<!-- if (\w+) -->\n?(.*?)(?:<!-- else -->\n?(.*?))?<!-- end -->\n?", re.S)
 
 
@@ -120,7 +121,9 @@ def sections(page, card):
     has = {"ads": ads, "remote_config": card.get("remote_config", True),
            "consent_first": card.get("consent_first", False),
            "own_consent": ads and card.get("own_consent", False) and card.get("privacy_settings", True),
-           "own_consent_only": ads and card.get("own_consent", False) and not card.get("privacy_settings", True),
+           "own_consent_only": (ads and card.get("own_consent", False) and not card.get("privacy_settings", True)
+                                and not card.get("europe_no_ads_from")),
+           "europe_no_ads": ads and bool(card.get("europe_no_ads_from")),
            "google_consent": ads and not card.get("own_consent", False),
            "age_signals": ads and card.get("age_signals", False)}
     return SECTION.sub(lambda m: m.group(2) if has[m.group(1)] else (m.group(3) or ""), page)
